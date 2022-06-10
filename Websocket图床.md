@@ -20,7 +20,6 @@
 <img width="858" alt="210-发现protobuf" src="https://user-images.githubusercontent.com/48282276/173109473-804f43c6-7949-41d0-85d3-76d0524bfa3d.png">
 <img width="1321" alt="220-找到UpdateClientInfoReqIdl字段定义" src="https://user-images.githubusercontent.com/48282276/173109479-e7c74a44-045a-4ee0-be1b-743034a397ce.png">
 <img width="579" alt="230-找到UpdateClientInfoReqIdl字段定义" src="https://user-images.githubusercontent.com/48282276/173109483-5b3819cb-b3e9-4c95-8e97-6c3d4278594f.png">
-<img width="710" alt="240-protobuf数据装填" src="https://user-images.githubusercontent.com/48282276/173109492-763928b3-1372-45eb-b038-a4325136e30e.png">
 <img width="1149" alt="250-寻找protobuf数据装填位置" src="https://user-images.githubusercontent.com/48282276/173109508-117dbb22-0a8c-45a3-ad30-33e780a85b40.png">
 <img width="1081" alt="260-明确装填方式并寻找上级调用" src="https://user-images.githubusercontent.com/48282276/173109526-0720f401-db63-44b2-8922-4959a92cc023.png">
 <img width="1223" alt="270-寻找上级调用" src="https://user-images.githubusercontent.com/48282276/173109531-62621958-1b44-4617-ad41-eaa42909da23.png">
