@@ -24,7 +24,6 @@
 <img width="1081" alt="260-明确装填方式并寻找上级调用" src="https://user-images.githubusercontent.com/48282276/173109526-0720f401-db63-44b2-8922-4959a92cc023.png">
 <img width="1223" alt="270-寻找上级调用" src="https://user-images.githubusercontent.com/48282276/173109531-62621958-1b44-4617-ad41-eaa42909da23.png">
 <img width="681" alt="280-找到encodeInBackground" src="https://user-images.githubusercontent.com/48282276/173109538-145a2a02-91e6-4ece-8e37-5d020c9aea0f.png">
-<img width="681" alt="280-找到encodeInBackground" src="https://user-images.githubusercontent.com/48282276/173165061-ec2b772e-7c9c-4fc6-9cec-4eec04743428.png">
 <img width="1039" alt="290-找到打包方法" src="https://user-images.githubusercontent.com/48282276/173165063-5bc3c43b-4063-4dfe-bbf0-1bac54accccb.png">
 <img width="760" alt="300-分析打包方法-改" src="https://user-images.githubusercontent.com/48282276/173165064-6bb33fa6-11da-4b7f-905a-37f5f542ebed.png">
 <img width="526" alt="310-e函数分析" src="https://user-images.githubusercontent.com/48282276/173165065-3ce33912-8d7a-4a7d-9031-acb9f12018a3.png">
