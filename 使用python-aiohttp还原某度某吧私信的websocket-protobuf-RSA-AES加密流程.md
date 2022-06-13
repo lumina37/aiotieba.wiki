@@ -1,14 +1,53 @@
+本人是一名大三学生，因为某吧吧务管理有自动发送私信的需求，我就利用课余时间逆向研究了某吧app的私信功能。刚准备研究的时候，我在github和吾爱破解都搜了一下，没找到相关内容，这篇文章算是补个漏吧
+
+先给个Unlicense开源仓库地址https://github.com/Starry-OvO/Tieba-Manager还望各位能赏个star
+
+jadx反编译应该算是很常规的逆向手段了，而且说实话我没写过java也不太了解java，只能靠C++的开发经验来推测代码的用途，我这篇文章的参考价值可能更多地在python实现上
+
+如下图，用网页端打开某吧私信页的时候可以明显看到一个status_code=101的websocket建立请求，并且发送和接收私信都是在这个websocket上实现，我就大胆猜测app的私信功能也是基于websocket实现的
+
 <img width="1912" alt="010-网页端websocket" src="https://user-images.githubusercontent.com/48282276/173098204-1ef8eea7-0fcd-400e-af3b-643cad84174a.png">
+
+打开模拟器和wireshark开始抓包。然后打开私信界面
+
 <img width="539" alt="020-app私聊界面" src="https://user-images.githubusercontent.com/48282276/173099765-1202f4c5-aaa3-4e62-8679-de7f3e3c4d8b.png">
+
+wireshark抓到了websocket建立请求，追踪这个请求的TCP流
+
 <img width="753" alt="030-wireshark追踪流" src="https://user-images.githubusercontent.com/48282276/173099798-bb64192e-c985-483e-b1bd-f491f9e5bf3e.png">
+
+如下图所示，可以发现该请求的Host和网页端的一致，都是im.tieba.baidu.com:8000
+
 <img width="1378" alt="040-抓包ws建立请求" src="https://user-images.githubusercontent.com/48282276/173100150-7c37faae-9d71-4a31-a5e6-57da1d342ed4.png">
+
+观察一下client发给server的第一个websocket包，如下图所示。可以看到很多明文的字符串，但也夹杂着一些不能ascii解码的内容，出于直觉我猜测这是protobuf的编码效果
+
 <img width="1707" alt="050-分析ws第1帧" src="https://user-images.githubusercontent.com/48282276/173100175-49c92f59-5607-46b4-a62b-921eac4f2258.png">
+
+再看后续双方通信的websocket包，完全不包含明文，我推测这是某种加密的效果
+
 <img width="1367" alt="051-分析ws第2帧" src="https://user-images.githubusercontent.com/48282276/173100762-65408ae5-33cd-4b24-ba69-81db47802484.png">
+
 <img width="1363" alt="052-分析ws第3帧" src="https://user-images.githubusercontent.com/48282276/173100764-d9e595c1-4b9b-4e25-95b7-ac52274d7d82.png">
+
+jadx反编译某吧极速版app
+
 <img width="384" alt="060-jadx打开极速版" src="https://user-images.githubusercontent.com/48282276/173100770-b79497e5-85b6-49c9-8163-06ab47d8a12e.png">
+
+搜索字符串im.tieba.baidu.com并跳转到下图位置
+
 <img width="762" alt="070-jadx搜索imtieba" src="https://user-images.githubusercontent.com/48282276/173100777-55b1a706-11f1-4ff6-9faa-b999e7049e98.png">
+
+搜索一下该变量被调用的位置，如下图红框所示。蓝框标出的是伏笔，和后续的RSA加密有关
+
 <img width="1070" alt="080-jadx跟踪url" src="https://user-images.githubusercontent.com/48282276/173100786-77041e37-7ed7-49bf-b551-424d2651a4ef.png">
+
+跟踪这个链接，我们可以找到Socket的初始化方法
+
 <img width="996" alt="090-找到socket初始化函数" src="https://user-images.githubusercontent.com/48282276/173102292-0862b5ed-6144-4dc3-9b77-a7e42b9cb1fe.png">
+
+注意到上图红框里的MessageManager，因为它有个类方法sendMessage（如下图），再综合其他一系列特征，比如创建并行化任务队列的相关方法，我判断出这应该是负责收发包的类
+
 <img width="739" alt="100-注意到MessageManager" src="https://user-images.githubusercontent.com/48282276/173102311-ba988981-8ff4-4901-965b-967e18fb8848.png">
 <img width="643" alt="120-sendMessage进入发包函数" src="https://user-images.githubusercontent.com/48282276/173102318-a1270ddd-1917-4c36-b91b-7635681f444c.png">
 <img width="396" alt="130-分析发包函数" src="https://user-images.githubusercontent.com/48282276/173102327-a79011e5-28b6-4951-b099-df618c98ac04.png">
